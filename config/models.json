@@ -1,0 +1,38 @@
+{
+  "default_provider": "openai",
+  "providers": {
+    "openai": {
+      "label": "OpenAI 兼容 API（DeepSeek / 硅基流动 / 阿里百炼 / 智谱…）",
+      "base_url": "https://api.deepseek.com/v1",
+      "chat_model": "deepseek-chat",
+      "embedding_model": "BAAI/bge-m3",
+      "embedding_dim": 1024,
+      "api_key_env": "KG_API_KEY",
+      "supports_embedding": true,
+      "supports_json_mode": true
+    },
+    "ollama": {
+      "label": "本地 Ollama（生活域推荐：数据不出机器）",
+      "base_url": "http://127.0.0.1:11434/v1",
+      "chat_model": "qwen3:8b",
+      "embedding_model": "bge-m3",
+      "embedding_dim": 1024,
+      "api_key_env": "OLLAMA_API_KEY",
+      "supports_embedding": true,
+      "supports_json_mode": true
+    },
+    "mock": {
+      "label": "Mock（离线自测：不联网、不花钱）",
+      "base_url": "mock://local",
+      "chat_model": "mock",
+      "embedding_model": "mock-hash",
+      "embedding_dim": 256,
+      "supports_embedding": true,
+      "supports_json_mode": true
+    }
+  },
+  "extraction": { "provider": null, "model": null, "temperature": 0 },
+  "generation": { "provider": null, "model": null, "temperature": 0.2, "max_context_tokens": 12000 },
+  "embedding": { "provider": null, "model": null, "batch_size": 16 },
+  "limits": { "max_cost_usd_per_run": 5, "timeout_ms": 300000, "retries": 2 }
+}

@@ -1,0 +1,21 @@
+{
+  "version": "0.1.0",
+  "domain": "life",
+  "entity_types": {
+    "Family": { "aliases": ["家人", "亲属"], "description": "家庭成员/亲属（与 Person 区分：家庭关系内的角色）" },
+    "Pet": { "aliases": ["宠物"], "description": "宠物" },
+    "Contact": { "aliases": ["联系人"], "description": "社交圈中的联系人" },
+    "Habit": { "aliases": ["习惯"], "description": "长期习惯/日常安排" },
+    "Trip": { "aliases": ["旅行", "行程"], "description": "旅行/出行" },
+    "Address": { "aliases": ["住址"], "description": "住址与新旧住址（关注变迁）" },
+    "Lease": { "aliases": ["租约", "合同"], "description": "租约/居住合同" }
+  },
+  "relation_types": {
+    "FAMILY_OF": { "head": ["Family", "Person"], "tail": ["Person"], "description": "家庭成员关系" },
+    "LIVES_IN": { "head": ["Person", "Family"], "tail": ["Address"], "description": "居住于" },
+    "HAS_HABIT": { "head": ["Person"], "tail": ["Habit"], "description": "有某习惯" },
+    "TRAVELLED_TO": { "head": ["Person"], "tail": ["Place", "Trip"], "description": "去过/去过某次旅行" }
+  },
+  "domain_hint": { "life": "生活域的表格型数据（账单、流水、指标）应进 SQLite，不进图谱（方案 §2.2）" },
+  "extraction": {}
+}

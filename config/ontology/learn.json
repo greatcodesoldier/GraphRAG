@@ -1,0 +1,16 @@
+{
+  "version": "0.1.0",
+  "domain": "learn",
+  "entity_types": {
+    "Course": { "aliases": ["课程"], "description": "课程/训练营" },
+    "Book": { "aliases": ["书"], "description": "书籍/资料" },
+    "Skill": { "aliases": ["技能"], "description": "技能/能力项" },
+    "Certificate": { "aliases": ["证书"], "description": "证书/资格" }
+  },
+  "relation_types": {
+    "TEACHES": { "head": ["Course", "Book"], "tail": ["Skill", "Concept"], "description": "讲授/涵盖" },
+    "LEARNED": { "head": ["Person"], "tail": ["Skill", "Course"], "description": "已学习/掌握" },
+    "CERTIFIES": { "head": ["Certificate"], "tail": ["Skill"], "description": "证明某技能" }
+  },
+  "extraction": {}
+}

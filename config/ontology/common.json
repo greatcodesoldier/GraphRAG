@@ -1,0 +1,31 @@
+{
+  "version": "0.1.0",
+  "domain": "common",
+  "domain_hint": { "common": "跨域共用类型，只在 common 定义一次（方案 §6.3②）" },
+  "entity_types": {
+    "Person": { "aliases": ["人", "人员", "负责人"], "description": "自然人，含内部员工与外部联系人" },
+    "Organization": { "aliases": ["组织", "部门", "团队", "公司"], "description": "部门/公司/团队/供应商/机构" },
+    "Place": { "aliases": ["地点", "住址"], "description": "地点、场所、地址" },
+    "Document": { "aliases": ["文档", "规范", "制度"], "description": "制度/规范/文档/资料" },
+    "Event": { "aliases": ["事件", "会议"], "description": "有发生时点的事件、会议、里程碑" },
+    "Concept": { "aliases": ["概念", "术语", "指标"], "description": "术语/技术概念/指标" },
+    "Money": { "aliases": ["金额", "费用"], "description": "金额、费用、价格" },
+    "Metric": { "aliases": ["指标值"], "description": "可量化的指标值（如血压 130/85）" },
+    "Asset": { "aliases": ["资产"], "description": "设备、账户、房产、车辆等资产" }
+  },
+  "relation_types": {
+    "BELONGS_TO": { "head": ["Person"], "tail": ["Organization"], "description": "隶属/归属于", "examples": ["张三属于基础架构部"] },
+    "PART_OF": { "head": ["Person", "Organization", "Asset"], "tail": ["Organization", "Asset", "Event"], "description": "组成/属于更大整体" },
+    "RELATED_TO": { "head": ["*"], "tail": ["*"], "description": "兜底弱关系（占比必须 ≤15%，且必须带描述）" },
+    "SUPERSEDES": { "head": ["*"], "tail": ["*"], "description": "新事实替代旧事实（版本演进）" },
+    "MENTIONED_IN": { "head": ["*"], "tail": ["Document", "Event"], "description": "在某处被提及" },
+    "OWNS": { "head": ["Person", "Organization"], "tail": ["*"], "description": "拥有/负责" },
+    "LOCATED_AT": { "head": ["*"], "tail": ["Place"], "description": "位于/发生在" }
+  },
+  "extraction": {
+    "min_quote_chars": 4,
+    "max_entities_per_chunk": 25,
+    "fallback_relation": "RELATED_TO",
+    "fallback_ratio_limit": 0.15
+  }
+}

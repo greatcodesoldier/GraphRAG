@@ -1,0 +1,17 @@
+{
+  "name": "kgrag",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "GraphRAG 个人知识库管理工具 —— 零第三方依赖（Node 内置 sqlite/http/zlib）",
+  "engines": { "node": ">=22.5.0" },
+  "bin": { "kg": "./bin/kg.mjs" },
+  "scripts": {
+    "kg": "node --disable-warning=ExperimentalWarning bin/kg.mjs",
+    "web": "node --disable-warning=ExperimentalWarning bin/kg.mjs web",
+    "test": "node --disable-warning=ExperimentalWarning test/run.mjs",
+    "ui": "node --disable-warning=ExperimentalWarning test/ui-smoke.mjs",
+    "lint": "node test/lint.mjs",
+    "check": "node test/lint.mjs && node --disable-warning=ExperimentalWarning test/run.mjs && node --disable-warning=ExperimentalWarning test/ui-smoke.mjs"
+  }
+}

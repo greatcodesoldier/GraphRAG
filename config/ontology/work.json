@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "domain": "work",
+  "entity_types": {
+    "Project": { "aliases": ["项目", "专项"], "description": "有明确目标与周期的工作集合" },
+    "System": { "aliases": ["系统", "服务", "平台"], "description": "系统/服务/平台" },
+    "Component": { "aliases": ["模块", "组件", "微服务"], "description": "模块/组件/微服务" },
+    "Requirement": { "aliases": ["需求", "用户故事"], "description": "需求/用户故事" },
+    "Decision": { "aliases": ["决策", "结论"], "description": "技术或管理决策及其结论" },
+    "Risk": { "aliases": ["风险", "问题", "缺陷"], "description": "风险/问题/缺陷" }
+  },
+  "relation_types": {
+    "OWNS": { "head": ["Person"], "tail": ["Project", "System", "Component"], "description": "负责/拥有", "examples": ["张三负责订单中心"] },
+    "PART_OF": { "head": ["Component", "System"], "tail": ["System", "Project"], "description": "是更大系统/项目的一部分" },
+    "DEPENDS_ON": { "head": ["System", "Component"], "tail": ["System", "Component"], "description": "运行时或逻辑上依赖" },
+    "IMPLEMENTS": { "head": ["System", "Component"], "tail": ["Requirement"], "description": "实现了某需求" },
+    "DECIDED_BY": { "head": ["Decision"], "tail": ["Person", "Organization"], "description": "由谁做出" },
+    "AFFECTS": { "head": ["Decision", "Risk"], "tail": ["System", "Project", "Component"], "description": "影响" },
+    "CAUSES": { "head": ["Risk"], "tail": ["Risk"], "description": "导致/引发" },
+    "MITIGATES": { "head": ["Decision", "Component"], "tail": ["Risk"], "description": "缓解/消除风险" },
+    "DEFINED_IN": { "head": ["Concept", "Requirement"], "tail": ["Document"], "description": "定义在某文档中" }
+  },
+  "extraction": {}
+}

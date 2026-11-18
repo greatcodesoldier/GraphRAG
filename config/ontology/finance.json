@@ -1,0 +1,20 @@
+{
+  "version": "0.1.0",
+  "domain": "finance",
+  "entity_types": {
+    "Account": { "aliases": ["账户", "银行卡"], "description": "银行账户/支付账户" },
+    "Policy": { "aliases": ["保单", "保险"], "description": "保险合同/保单" },
+    "Loan": { "aliases": ["贷款", "房贷"], "description": "贷款/负债" },
+    "Subscription": { "aliases": ["订阅"], "description": "定期订阅服务" },
+    "Bill": { "aliases": ["账单"], "description": "账单/缴费单" },
+    "Payee": { "aliases": ["收款方"], "description": "收款方/付款对象" }
+  },
+  "relation_types": {
+    "PAID_BY": { "head": ["Bill", "Subscription"], "tail": ["Account", "Payee"], "description": "由某账户支付给某方" },
+    "INSURES": { "head": ["Policy"], "tail": ["Person", "Asset"], "description": "承保对象" },
+    "BENEFICIARY_OF": { "head": ["Person"], "tail": ["Policy"], "description": "受益人" },
+    "OWED_TO": { "head": ["Loan"], "tail": ["Organization", "Account"], "description": "欠款对象" }
+  },
+  "domain_hint": { "finance": "L3：表格型数据（流水、账单）进 SQLite，图里只放“这张表是什么”（方案 §2.2）" },
+  "extraction": {}
+}

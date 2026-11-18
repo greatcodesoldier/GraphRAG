@@ -1,0 +1,22 @@
+{
+  "version": "0.1.0",
+  "domain": "self",
+  "domain_hint": { "self": "D6 数字分身语料层：人格关系与普通知识关系并列，但检索目的完全不同（方案 §6.3②）" },
+  "entity_types": {
+    "Self": { "aliases": ["我"], "description": "本人（分身的主体，全局唯一：self:me）" },
+    "Situation": { "aliases": ["情境"], "description": "一个具体情境（对方说了什么/遇到了什么事）" },
+    "Choice": { "aliases": ["选择"], "description": "我在某情境下的选择（带 reason）" },
+    "Principle": { "aliases": ["原则"], "description": "我的判断原则（带 priority）" },
+    "Utterance": { "aliases": ["我的原话"], "description": "我在某情境下的真实表达片段" },
+    "Value": { "aliases": ["价值观"], "description": "我的价值观及其排序" },
+    "Habit": { "aliases": ["个人习惯"], "description": "我的惯常反应/习惯" }
+  },
+  "relation_types": {
+    "MY_RESPONSE_TO": { "head": ["Self"], "tail": ["Situation", "Utterance"], "description": "我在这种情境下通常怎么说/做" },
+    "MY_PREFERENCE": { "head": ["Self"], "tail": ["Concept", "Habit"], "description": "我喜欢/讨厌什么（polarity +/-）" },
+    "MY_PRINCIPLE": { "head": ["Self"], "tail": ["Principle"], "description": "我的判断原则（带 priority）" },
+    "MY_CHOICE": { "head": ["Self"], "tail": ["Situation", "Choice"], "description": "我在某情境下选了什么（带 reason）" },
+    "I_VALUE": { "head": ["Self"], "tail": ["Value"], "description": "我的价值观及排序" }
+  },
+  "extraction": {}
+}

@@ -1,0 +1,16 @@
+{
+  "chunk": { "targetChars": 650, "minChars": 260, "maxChars": 1100, "overlapChars": 90, "contextPrefix": true },
+  "ingest": { "maxFileMB": 200, "keepRawCopy": true },
+  "search": { "defaultLimit": 10, "maxLimit": 100 },
+  "answer": { "topChunks": 8, "graphHops": 1, "maxContextChars": 14000, "temperature": 0.2 },
+  "extract": {
+    "maxEntitiesPerChunk": 25,
+    "minQuoteChars": 4,
+    "relatedToRatioLimit": 0.15,
+    "autoAcceptConfidence": 0.8,
+    "reviewBelowConfidence": 0.6,
+    "maxChunksPerRun": 400,
+    "cacheByChunkHash": true
+  },
+  "embed": { "batchSize": 16, "minCosToLink": 0.92 }
+}

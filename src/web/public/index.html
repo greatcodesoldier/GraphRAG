@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>kg · GraphRAG 个人知识库</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b9dff'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%230b0e13' font-family='sans-serif' font-weight='700'%3Ekg%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">kg</div>
+        <div>
+          <div class="brand-name">知识库管理</div>
+          <div class="brand-sub">GraphRAG · 本地优先</div>
+        </div>
+      </div>
+
+      <div class="nav-section">日常</div>
+      <a class="nav-item" href="#/dashboard" data-route="dashboard"><span class="ico">◉</span>概览</a>
+      <a class="nav-item" href="#/library" data-route="library"><span class="ico">▤</span>资料库</a>
+      <a class="nav-item" href="#/search" data-route="search"><span class="ico">⌕</span>全文检索</a>
+      <a class="nav-item" href="#/ask" data-route="ask"><span class="ico">✦</span>提问</a>
+
+      <div class="nav-section">知识图谱</div>
+      <a class="nav-item" href="#/graph" data-route="graph"><span class="ico">◈</span>实体与关系</a>
+      <a class="nav-item" href="#/review" data-route="review"><span class="ico">✓</span>审核队列</a>
+
+      <div class="nav-section">数据与运维</div>
+      <a class="nav-item" href="#/data" data-route="data"><span class="ico">▦</span>数据库查询</a>
+      <a class="nav-item" href="#/self" data-route="self"><span class="ico">☺</span>数字分身</a>
+      <a class="nav-item" href="#/settings" data-route="settings"><span class="ico">⚙</span>设置</a>
+
+      <div class="sidebar-foot">
+        <div id="vaultFoot" class="mono">…</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1 id="viewTitle">概览</h1>
+        <div class="spacer"></div>
+        <span id="availBadge" class="badge">…</span>
+        <span id="modelBadge" class="badge">…</span>
+        <button id="btnQuickAdd" class="primary sm">＋ 入库</button>
+      </header>
+      <div class="content" id="content">
+        <div class="empty"><span class="spinner"></span> 加载中…</div>
+      </div>
+    </main>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toasts"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

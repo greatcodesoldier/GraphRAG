@@ -1,0 +1,21 @@
+{
+  "version": "0.1.0",
+  "domain": "health",
+  "entity_types": {
+    "Symptom": { "aliases": ["症状"], "description": "症状/不适" },
+    "Diagnosis": { "aliases": ["诊断"], "description": "诊断结论" },
+    "Medication": { "aliases": ["药物", "用药"], "description": "药品/用药方案" },
+    "Checkup": { "aliases": ["体检", "检查"], "description": "体检/检查记录" },
+    "Doctor": { "aliases": ["医生"], "description": "医生" },
+    "Hospital": { "aliases": ["医院", "机构"], "description": "医院/诊所" }
+  },
+  "relation_types": {
+    "HAS_SYMPTOM": { "head": ["Person"], "tail": ["Symptom"], "description": "出现某症状" },
+    "DIAGNOSED_WITH": { "head": ["Person"], "tail": ["Diagnosis"], "description": "被诊断为" },
+    "TAKES": { "head": ["Person"], "tail": ["Medication"], "description": "服用某药" },
+    "TREATED_BY": { "head": ["Diagnosis", "Symptom"], "tail": ["Doctor", "Hospital"], "description": "由某医生/医院治疗" },
+    "MEASURED_AT": { "head": ["Metric"], "tail": ["Checkup"], "description": "指标在某次检查中测得" }
+  },
+  "domain_hint": { "health": "L3：默认只走本地模型，默认不入图（只存结构化事实，方案 §4.3①）" },
+  "extraction": {}
+}
